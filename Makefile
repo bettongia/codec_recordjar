@@ -7,13 +7,13 @@ DOC_DIR=doc
 COVERAGE_DIR=coverage
 ADDLICENSE_CONFIG=addlicense_config.txt
 
-default: prepare license_check format analyze test coverage doc
+default: prepare license_check format analyze coverage doc
 .PHONY: all
 
-pre_commit: license_check test
+pre_commit: license_check format_check analyze test
 .PHONY: pre_commit
 
-cicd: default
+cicd: prepare format_check analyze license_check coverage
 .PHONY: cicd
 
 test:
@@ -23,6 +23,10 @@ test:
 format:
 	dart format lib/ test/ example/
 .PHONY: format
+
+format_check:
+	dart format --output=none --set-exit-if-changed lib/ test/ example/
+.PHONY: format_check
 
 analyze:
 	dart analyze
