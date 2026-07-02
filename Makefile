@@ -7,7 +7,7 @@ DOC_DIR=doc
 COVERAGE_DIR=coverage
 ADDLICENSE_CONFIG=addlicense_config.txt
 
-default: license_check format analyze test coverage doc
+default: prepare license_check format analyze test coverage doc
 .PHONY: all
 
 pre_commit: license_check test
@@ -43,6 +43,10 @@ license_add:
 doc:
 	dart doc --output=$(DOC_DIR) --validate-links .
 .PHONY: doc
+
+prepare:
+	dart pub get
+.PHONY: prepare
 
 clean:
 	rm -rf $(DOC_DIR)
