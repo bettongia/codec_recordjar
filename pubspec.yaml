@@ -1,0 +1,20 @@
+name: betto_codec_recordjar
+description: |
+  Read and write data in the Record Jar format.
+  The record jar format uses `%%` to separate records.
+  Each record is a set of key/value pairs.
+version: 0.1.0-dev.1
+repository: https://github.com/bettongia/codec_recordjar
+issue_tracker: https://github.com/bettongia/codec_recordjar/issues
+
+environment:
+  sdk: ^3.12.0
+
+# Add regular dependencies here.
+dependencies:
+  betto_common: ^0.1.0-dev.1
+
+dev_dependencies:
+  collection: ^1.19.1
+  lints: ^6.0.0
+  test: ^1.25.6

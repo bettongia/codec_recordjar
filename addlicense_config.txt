@@ -1,0 +1,11 @@
+-l=apache
+-c="The Authors"
+--ignore=".github/workflows/cicd.yml"
+--ignore="doc/**"
+--ignore="coverage/**"
+--ignore="lib/src/generated/**"
+--ignore="analysis_options.yaml"
+--ignore="pubspec.yaml"
+--ignore="test/mimeinfo/data/**"
+--ignore="tool/data/**"
+.
